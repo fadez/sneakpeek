@@ -93,7 +93,7 @@ final class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Configure the application to use CarbonImmutable for all date instances.
+     * Configure the application's date handling.
      */
     private function configureDates(): void
     {
