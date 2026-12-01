@@ -22,7 +22,7 @@
     },
     "dependencies": {
         "@laravel/echo-vue": "^2.6.3",
-        "@lucide/vue": "^1.81.0",
+        "@lucide/vue": "^1.85.0",
         "@number-flow/vue": "^0.5.2",
         "@vueuse/core": "^15.1.0",
         "class-variance-authority": "^0.7.1",
@@ -32,9 +32,9 @@
         "luxon": "^3.7.2",
         "pinia": "^4.1.0",
         "pusher-js": "^8.6.0",
-        "tailwind-merge": "^3.7.1",
+        "tailwind-merge": "^3.7.2",
         "vue": "^3.5.46",
-        "vue-router": "^5.5.3",
+        "vue-router": "^5.6.0",
         "vue-toastification": "^2.0.0-rc.5"
     },
     "devDependencies": {
@@ -43,7 +43,7 @@
         "@tailwindcss/vite": "^4.3.5",
         "@types/luxon": "^3.7.6",
         "@types/node": "^26.6.11",
-        "@vitejs/plugin-vue": "^6.0.11",
+        "@vitejs/plugin-vue": "^6.1.0",
         "npm-check-updates": "^23.1.1",
         "playwright": "^1.65.1",
         "tailwindcss": "^4.3.5",

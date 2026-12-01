@@ -1,4 +1,4 @@
-# Laravel .gitignore (https://github.com/laravel/laravel/blob/v13.10.1/.gitignore)
+# Laravel .gitignore (https://github.com/laravel/laravel/blob/v13.11.0/.gitignore)
 *.log
 .DS_Store
 .env
@@ -32,11 +32,13 @@ tests/Browser/Screenshots
 tests/Browser/Traces
 
 # Laravel Boost
-.mcp.json
+/.agents
 /.claude
+/.grok
+.mcp.json
 AGENTS.md
-boost.json
 CLAUDE.md
+boost.json
 
 # Laravel Wayfinder
 /resources/js/actions
