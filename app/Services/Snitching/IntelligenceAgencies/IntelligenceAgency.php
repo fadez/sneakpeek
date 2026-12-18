@@ -11,6 +11,7 @@ use App\Models\SentSurveillanceReport;
 use App\ValueObjects\SurveillanceReportCaseNumber;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Str;
+use SensitiveParameter;
 
 /**
  * A base class for a fictional intelligence agency, providing shared logic for generating and tracking surveillance reports.
@@ -39,7 +40,7 @@ abstract readonly class IntelligenceAgency
     /**
      * Make a new surveillance report.
      */
-    final public function makeSurveillanceReport(string $content): SurveillanceReport
+    final public function makeSurveillanceReport(#[SensitiveParameter] string $content): SurveillanceReport
     {
         return new SurveillanceReport(
             agency: $this,

@@ -36,11 +36,13 @@ final class CreateSecretTool extends Tool
     {
         $request->validate(new StoreSecretRequest()->rules());
 
-        $result = $this->secretService->createSecret(new CreateSecretData(
-            content: $request->string('content')->value(),
-            passphrase: $request->filled('passphrase') ? $request->string('passphrase')->value() : null,
-            ttl: $request->integer('ttl'),
-        ));
+        $result = $this->secretService->createSecret(
+            new CreateSecretData(
+                content: $request->string('content')->value(),
+                passphrase: $request->filled('passphrase') ? $request->string('passphrase')->value() : null,
+                ttl: $request->integer('ttl'),
+            )
+        );
 
         return Response::json(
             (new SecretResource($result->secret)->withAccessToken($result->accessToken)->resolve())

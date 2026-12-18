@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use SensitiveParameter;
 
 /**
  * This SecretService doesn't protect the president, but it does handle the business logic for secrets.
@@ -95,7 +96,7 @@ final readonly class SecretService
     /**
      * Verify if the provided access token matches the access token.
      */
-    public function checkAccessToken(Secret $secret, string $accessToken): bool
+    public function checkAccessToken(Secret $secret, #[SensitiveParameter] string $accessToken): bool
     {
         return Hash::check($accessToken, $secret->access_token);
     }
@@ -103,7 +104,7 @@ final readonly class SecretService
     /**
      * Verify if the provided passphrase matches the hashed passphrase.
      */
-    public function checkPassphrase(Secret $secret, ?string $passphrase = null): bool
+    public function checkPassphrase(Secret $secret, #[SensitiveParameter] ?string $passphrase = null): bool
     {
         // Return true if the secret doesn't require a passphrase
         if ($secret->passphrase === null) {
@@ -124,8 +125,11 @@ final readonly class SecretService
      * @throws ModelNotFoundException
      * @throws ValidationException
      */
-    public function validateAccessToAvailableSecret(Secret $secret, string $accessToken, ?string $passphrase = null): void
-    {
+    public function validateAccessToAvailableSecret(
+        Secret $secret,
+        #[SensitiveParameter] string $accessToken,
+        #[SensitiveParameter] ?string $passphrase = null,
+    ): void {
         $this->validateAvailability(secret: $secret);
         $this->validateAccessToken(secret: $secret, accessToken: $accessToken);
         $this->validatePassphrase(secret: $secret, passphrase: $passphrase);
@@ -149,7 +153,7 @@ final readonly class SecretService
      *
      * @throws ModelNotFoundException
      */
-    public function validateAccessToken(Secret $secret, string $accessToken): void
+    public function validateAccessToken(Secret $secret, #[SensitiveParameter] string $accessToken): void
     {
         throw_unless(
             $this->checkAccessToken(
@@ -165,7 +169,7 @@ final readonly class SecretService
      *
      * @throws ValidationException
      */
-    public function validatePassphrase(Secret $secret, ?string $passphrase = null): void
+    public function validatePassphrase(Secret $secret, #[SensitiveParameter] ?string $passphrase = null): void
     {
         if (! $secret->is_passphrase_protected) {
             return;

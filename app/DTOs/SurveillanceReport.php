@@ -7,6 +7,7 @@ namespace App\DTOs;
 use App\Services\Snitching\IntelligenceAgencies\IntelligenceAgency;
 use App\ValueObjects\SurveillanceReportCaseNumber;
 use Illuminate\Contracts\Support\Arrayable;
+use SensitiveParameter;
 use Stringable;
 
 /**
@@ -25,7 +26,7 @@ final readonly class SurveillanceReport implements Arrayable, Stringable
     public function __construct(
         public IntelligenceAgency $agency,
         public SurveillanceReportCaseNumber $caseNumber,
-        public string $content,
+        #[SensitiveParameter] public string $content,
     ) {
         $this->subject = "Case number: {$this->caseNumber->value}";
     }
